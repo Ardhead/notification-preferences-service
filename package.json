@@ -7,12 +7,12 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "pretest": "npx tsx scripts/ensure-db.ts",
+    "pretest": "npx tsx tests/helpers/ensure-db.ts",
     "test": "vitest run --pool forks --poolOptions.forks.singleFork true",
     "test:unit": "vitest run tests/unit",
-    "pretest:integration": "npx tsx scripts/ensure-db.ts",
+    "pretest:integration": "npx tsx tests/helpers/ensure-db.ts",
     "test:integration": "vitest run tests/integration --pool forks --poolOptions.forks.singleFork true",
-    "pretest:coverage": "npx tsx scripts/ensure-db.ts",
+    "pretest:coverage": "npx tsx tests/helpers/ensure-db.ts",
     "test:coverage": "vitest run --coverage --pool forks --poolOptions.forks.singleFork true"
   },
   "dependencies": {

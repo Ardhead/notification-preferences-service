@@ -35,7 +35,17 @@ async function main() {
     console.log('PostgreSQL ready');
   }
 
-  run('npx prisma migrate deploy');
+  const deadline = Date.now() + 30_000;
+  while (Date.now() < deadline) {
+    try {
+      run('npx prisma migrate deploy');
+      return;
+    } catch {
+      console.log('Migration failed, retrying in 3s...');
+      await new Promise(r => setTimeout(r, 3000));
+    }
+  }
+  throw new Error('Timed out waiting for Prisma migrate to succeed');
 }
 
 main().catch((err) => {
