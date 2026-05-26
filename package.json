@@ -1,0 +1,36 @@
+{
+  "name": "notification-preferences-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "pretest": "npx tsx scripts/ensure-db.ts",
+    "test": "vitest run --pool forks --poolOptions.forks.singleFork true",
+    "test:unit": "vitest run tests/unit",
+    "pretest:integration": "npx tsx scripts/ensure-db.ts",
+    "test:integration": "vitest run tests/integration --pool forks --poolOptions.forks.singleFork true",
+    "pretest:coverage": "npx tsx scripts/ensure-db.ts",
+    "test:coverage": "vitest run --coverage --pool forks --poolOptions.forks.singleFork true"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.0.4",
+    "@prisma/client": "^5.22.0",
+    "date-fns": "^3.6.0",
+    "date-fns-tz": "^3.2.0",
+    "hono": "^4.6.0",
+    "pino": "^8.21.0",
+    "pino-http": "^9.0.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@vitest/coverage-v8": "^1.6.1",
+    "prisma": "^5.22.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^1.6.0"
+  }
+}

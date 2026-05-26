@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model DefaultPreference {
+  id               String   @id @default(uuid())
+  notificationType String
+  channel          String
+  enabled          Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@unique([notificationType, channel])
+}
+
+model UserPreference {
+  id               String   @id @default(uuid())
+  userId           String
+  notificationType String
+  channel          String
+  enabled          Boolean
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@unique([userId, notificationType, channel])
+  @@index([userId])
+}
+
+model UserQuietHours {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  startTime String
+  endTime   String
+  timezone  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model GlobalPolicy {
+  id               String   @id @default(uuid())
+  notificationType String
+  channel          String?
+  region           String?
+  action           String
+  reason           String
+  priority         Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([notificationType, channel, region, priority])
+}
+
+model PreferencesAuditLog {
+  id               String   @id @default(uuid())
+  userId           String
+  action           String
+  notificationType String?
+  channel          String?
+  oldValue         Json?
+  newValue         Json?
+  timestamp        DateTime @default(now())
+
+  @@index([userId, timestamp])
+}
